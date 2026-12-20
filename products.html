@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Royal Stone Countertop</title>
+<meta name="description" content="Browse 88 quartz and marble countertops — filter by style, colour and finish. Royal Stone Countertop, Winnipeg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Royal Stone Countertop — home">
+      <img src="images/logo/logo.png" alt="Royal Stone Countertop logo">
+      <span class="brand-name">Royal Stone<small>Countertop</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold header-cta" href="contact.html">Free Quote</a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="products-hero">
+    <div class="container">
+      <h1>Stone Collection</h1>
+      <p>88 premium quartz and marble surfaces. Filter by style, colour and finish — then click a stone for details and a quote.</p>
+    </div>
+  </section>
+
+  <div class="filters-wrap">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input id="search-input" type="search" placeholder="Search by name, style or colour…" aria-label="Search stones" autocomplete="off">
+          <button id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+      <div class="filters-grid">
+        <div class="filter-row">
+          <span class="filter-label">Style</span>
+          <div class="chips" id="style-chips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Colour</span>
+          <div class="chips" id="colour-chips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Finish</span>
+          <div class="chips" id="finish-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="container" style="padding-top: 0;">
+    <div class="results-meta">
+      <span class="count" id="results-count"></span>
+      <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo/logo.png" alt="Royal Stone Countertop logo">
+        <p>Premium quartz, granite and marble countertops — templated, fabricated and installed by one team.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+15145615982">(514) 561-5982</a></li>
+          <li><a href="mailto:info@royalstonecountertops.com">info@royalstonecountertops.com</a></li>
+          <li><span>Winnipeg, Manitoba</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><span>Kitchen counters</span></li>
+          <li><span>Islands</span></li>
+          <li><span>Bathroom vanities</span></li>
+          <li><span>Fireplace & feature walls</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Royal Stone Countertop. All rights reserved.</span>
+      <a href="contact.html">Get a free quote →</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
