@@ -1,10 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="canonical" href="https://royalstonecountertops.ca/contact.html">
+<meta property="og:url" content="https://royalstonecountertops.ca/contact.html">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | Royal Stone Countertop</title>
-<meta name="description" content="Get a free in-home quote from Royal Stone Countertop — Winnipeg, Manitoba. Call (514) 561-5982 or send us a message.">
+<title>Contact Us — Winnipeg, Manitoba | Royal Stone Countertop</title>
+<meta name="description" content="Get a free in-home quote from Royal Stone Countertop in Winnipeg. Call (514) 561-5982 or send us a message — we bring samples and a clear quote to your home.">
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+<link rel="icon" href="favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#14161b">
+<meta property="og:title" content="Contact Us — Winnipeg, Manitoba | Royal Stone Countertop">
+<meta property="og:description" content="Get a free in-home quote from Royal Stone Countertop in Winnipeg. Call (514) 561-5982 or send us a message — we bring samples and a clear quote to your home.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://royalstonecountertops.ca/images/site/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://royalstonecountertops.ca/images/site/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,6 +39,8 @@
         <li><a href="products.html">Products</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="estimate.html">Get an Estimate</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
       </ul>
     </nav>
     <a class="btn btn-gold header-cta" href="contact.html">Free Quote</a>
@@ -56,7 +73,7 @@
           <div class="icon">✉</div>
           <div>
             <h3>Email</h3>
-            <a class="big" href="mailto:info@royalstonecountertops.com">info@royalstonecountertops.com</a>
+            <a class="big" href="mailto:info@royalstonecountertops.ca">info@royalstonecountertops.ca</a>
             <p class="sub">Send us a message — we'll respond</p>
           </div>
         </div>
@@ -86,27 +103,59 @@
             <div class="form-group">
               <label for="f-name">Name *</label>
               <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+              <p class="field-error" id="err-name" role="alert"></p>
             </div>
             <div class="form-group">
               <label for="f-phone">Phone *</label>
               <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(___) ___-____">
+              <p class="field-error" id="err-phone" role="alert"></p>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="f-email">Email *</label>
               <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <p class="field-error" id="err-email" role="alert"></p>
             </div>
             <div class="form-group">
-              <label for="stone-select">Stone choice</label>
-              <select id="stone-select" name="stone"></select>
+              <label for="project-select">Project type</label>
+              <select id="project-select" name="project">
+                <option value="">Select a project type</option>
+                <option value="Kitchen counters">Kitchen counters</option>
+                <option value="Island">Island</option>
+                <option value="Bathroom vanity">Bathroom vanity</option>
+                <option value="Backsplash">Backsplash</option>
+                <option value="Fireplace or feature wall">Fireplace or feature wall</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
+          </div>
+          <div class="form-group full">
+            <label for="stone-select">Stone choice</label>
+            <select id="stone-select" name="stone"></select>
           </div>
           <div class="form-group full">
             <label for="f-msg">Message</label>
             <textarea id="f-msg" name="message" placeholder="Tell us about your project — rooms, timing, anything you'd like us to know."></textarea>
           </div>
           <button class="btn btn-gold" type="submit">Send Request</button>
+          <div class="backup-row">
+            <a id="btn-gmail" class="btn btn-outline btn-small" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+            <a id="btn-outlook" class="btn btn-outline btn-small" href="#" target="_blank" rel="noopener">Open in Outlook</a>
+            <button id="btn-copy" class="btn btn-outline btn-small" type="button">Copy message</button>
+          </div>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          <div id="copy-box" class="copy-box" hidden></div>
+          <div class="email-line">
+            <span>Or email us directly:</span>
+            <a id="email-link" href="mailto:info@royalstonecountertops.ca">info@royalstonecountertops.ca</a>
+          </div>
+          <p id="long-link-note" class="long-link-note" hidden>This link is too long to open reliably — use “Copy message” instead.</p>
+          <div id="phone-only" class="phone-only">
+            <a id="btn-sms" class="btn btn-outline btn-small" href="#">Text us</a>
+            <a id="btn-whatsapp" class="btn btn-outline btn-small" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+          </div>
+          <p class="form-help">Your email app opens with your request filled in. Press send to reach us. Or call <a href="tel:+15145615982">(514) 561-5982</a>.</p>
           <p class="form-note">* Required. No spam — we only use your details to respond to your request.</p>
         </form>
       </div>
@@ -130,13 +179,15 @@
           <li><a href="products.html">Products</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="estimate.html">Get an Estimate</a></li>
+          <li><a href="our-work.html">Our Work</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Contact</h3>
         <ul>
           <li><a href="tel:+15145615982">(514) 561-5982</a></li>
-          <li><a href="mailto:info@royalstonecountertops.com">info@royalstonecountertops.com</a></li>
+          <li><a href="mailto:info@royalstonecountertops.ca">info@royalstonecountertops.ca</a></li>
           <li><span>Winnipeg, Manitoba</span></li>
         </ul>
       </div>
@@ -158,5 +209,10 @@
 </footer>
 
 <script src="js/main.js"></script>
+
+<div class="sticky-call-bar" role="navigation" aria-label="Quick contact">
+  <a class="scb-btn scb-call" href="tel:+15145615982">Call</a>
+  <a class="scb-btn scb-quote" href="contact.html">Get a Free Quote</a>
+</div>
 </body>
 </html>
