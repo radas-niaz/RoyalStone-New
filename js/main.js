@@ -3,12 +3,17 @@
    Plain vanilla JS. No frameworks.
    ============================================================ */
 
+/* ---- Editable settings ---- */
+const BUSINESS_EMAIL = "info@royalstonecountertops.ca";
+const BUSINESS_PHONE = "+15145615982";
+const WHATSAPP_NUMBER = "";
+
 const COMPANY = {
   name: 'Royal Stone Countertop',
   tagline: 'Premium stone surfaces. Templated, fabricated & installed in Winnipeg.',
   phone: '(514) 561-5982',
   phoneHref: 'tel:+15145615982',
-  email: 'info@royalstonecountertops.com',
+  email: 'info@royalstonecountertops.ca',
   address: 'Winnipeg, Manitoba',
 };
 
@@ -1486,7 +1491,25 @@ function initContactPage() {
   var form = document.getElementById('quote-form');
   if (!form) return;
   var select = document.getElementById('stone-select');
+  var projectSelect = document.getElementById('project-select');
   var success = document.getElementById('form-success');
+  var nameInput = document.getElementById('f-name');
+  var phoneInput = document.getElementById('f-phone');
+  var emailInput = document.getElementById('f-email');
+  var msgInput = document.getElementById('f-msg');
+  var errName = document.getElementById('err-name');
+  var errPhone = document.getElementById('err-phone');
+  var errEmail = document.getElementById('err-email');
+  var btnGmail = document.getElementById('btn-gmail');
+  var btnOutlook = document.getElementById('btn-outlook');
+  var btnCopy = document.getElementById('btn-copy');
+  var btnSms = document.getElementById('btn-sms');
+  var btnWhatsapp = document.getElementById('btn-whatsapp');
+  var copyStatus = document.getElementById('copy-status');
+  var copyBox = document.getElementById('copy-box');
+  var longLinkNote = document.getElementById('long-link-note');
+
+  /* Build the stone dropdown (exact names from the products page) */
   if (select) {
     var options = ['<option value="">Choose a stone (optional)</option>'];
     PRODUCTS.forEach(function (p) {
@@ -1501,35 +1524,184 @@ function initContactPage() {
       }
     }
   }
+
+  /* Estimate pass-through: fill the message box */
+  var msgParam = new URLSearchParams(location.search).get('msg');
+  if (msgParam && msgInput) msgInput.value = msgParam;
+
+  function encodeBody(text) {
+    return encodeURIComponent(text).replace(/%0A/g, '%0D%0A');
+  }
+
+  function fullMessage() {
+    var name = (nameInput.value || '').trim();
+    var phone = (phoneInput.value || '').trim();
+    var email = (emailInput.value || '').trim();
+    var project = projectSelect ? projectSelect.value.trim() : '';
+    var stone = select ? select.value.trim() : '';
+    var message = (msgInput.value || '').trim();
+    return [
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Email: ' + email,
+      'Project: ' + project,
+      'Stone: ' + stone,
+      'Message: ' + message
+    ].join('\n');
+  }
+
+  function subjectLine() {
+    var name = (nameInput.value || '').trim();
+    return 'Quote request from ' + (name || 'Customer');
+  }
+
+  function showError(errEl, input, msg) {
+    if (errEl) { errEl.textContent = msg; errEl.classList.add('show'); }
+    if (input) { input.classList.add('invalid'); input.setAttribute('aria-invalid', 'true'); }
+  }
+
+  function clearError(errEl, input) {
+    if (errEl) { errEl.textContent = ''; errEl.classList.remove('show'); }
+    if (input) { input.classList.remove('invalid'); input.removeAttribute('aria-invalid'); }
+  }
+
+  function validate() {
+    var ok = true;
+    var name = (nameInput.value || '').trim();
+    var phone = (phoneInput.value || '').trim();
+    var email = (emailInput.value || '').trim();
+    if (!name) {
+      showError(errName, nameInput, 'Please enter your name.');
+      ok = false;
+    } else { clearError(errName, nameInput); }
+    var digits = phone.replace(/[^\d]/g, '');
+    if (!phone) {
+      showError(errPhone, phoneInput, 'Please enter your phone number.');
+      ok = false;
+    } else if (digits.length < 7 || digits.length > 15) {
+      showError(errPhone, phoneInput, 'That phone number looks short — check it and try again.');
+      ok = false;
+    } else { clearError(errPhone, phoneInput); }
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!email) {
+      showError(errEmail, emailInput, 'Please enter your email address.');
+      ok = false;
+    } else if (!emailOk) {
+      showError(errEmail, emailInput, 'That email address looks a bit off — check it and try again.');
+      ok = false;
+    } else { clearError(errEmail, emailInput); }
+    return ok;
+  }
+
+  function updateLinks() {
+    var full = fullMessage();
+    var subject = subjectLine();
+    var fullBody = encodeBody(full);
+    var shortMsg = [
+      'Name: ' + (nameInput.value || '').trim(),
+      'Phone: ' + (phoneInput.value || '').trim(),
+      'Email: ' + (emailInput.value || '').trim(),
+      'Project: ' + (projectSelect ? projectSelect.value.trim() : ''),
+      'Stone: ' + (select ? select.value.trim() : '')
+    ].join(String.fromCharCode(10));
+    var long = ('mailto:' + BUSINESS_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + fullBody).length > 1800;
+    var body = long ? encodeBody(shortMsg) : fullBody;
+    var mailto = 'mailto:' + BUSINESS_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
+
+    if (btnGmail) {
+      btnGmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(BUSINESS_EMAIL) +
+        '&su=' + encodeURIComponent(subject) + '&body=' + body;
+    }
+    if (btnOutlook) {
+      btnOutlook.href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(BUSINESS_EMAIL) +
+        '&subject=' + encodeURIComponent(subject) + '&body=' + body;
+    }
+    if (btnSms) {
+      btnSms.href = 'sms:' + BUSINESS_PHONE + '?body=' + body;
+    }
+    if (btnWhatsapp) {
+      if (WHATSAPP_NUMBER) {
+        btnWhatsapp.hidden = false;
+        btnWhatsapp.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + body;
+      } else {
+        btnWhatsapp.hidden = true;
+      }
+    }
+    if (longLinkNote) longLinkNote.hidden = !long;
+
+    return { full: full, subject: subject, mailto: mailto, long: long, body: body, message: long ? shortMsg : full };
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      ta.setAttribute('readonly', 'readonly');
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  form.addEventListener('input', updateLinks);
+  form.addEventListener('change', updateLinks);
+  if (select) select.addEventListener('change', updateLinks);
+  if (projectSelect) projectSelect.addEventListener('change', updateLinks);
+
+  if (nameInput) nameInput.addEventListener('input', function () { clearError(errName, nameInput); });
+  if (phoneInput) phoneInput.addEventListener('input', function () { clearError(errPhone, phoneInput); });
+  if (emailInput) emailInput.addEventListener('input', function () { clearError(errEmail, emailInput); });
+
+  if (btnCopy) btnCopy.addEventListener('click', function () {
+    var msg = fullMessage();
+    copyText(msg).then(function () {
+      if (copyStatus) copyStatus.textContent = 'Copied. Paste it into an email to ' + BUSINESS_EMAIL + '.';
+      if (copyBox) copyBox.hidden = true;
+    }, function () {
+      if (copyBox) { copyBox.textContent = msg; copyBox.hidden = false; }
+      if (copyStatus) copyStatus.textContent = 'Could not copy automatically — select the text below and copy it.';
+    });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var data = new FormData(form);
-    var name = (data.get('name') || '').toString().trim();
-    var phone = (data.get('phone') || '').toString().trim();
-    var email = (data.get('email') || '').toString().trim();
-    var stone = (data.get('stone') || '').toString().trim();
-    if (!name || !phone || !email) {
+    if (!validate()) {
       if (success) {
         success.className = 'form-success show';
         success.style.background = 'rgba(200, 60, 60, .14)';
         success.style.borderColor = 'rgba(200, 60, 60, .4)';
         success.style.color = '#f0a0a0';
-        success.innerHTML = '<strong>Please fill in your name, phone and email.</strong>';
+        success.innerHTML = '<strong>Please fix the highlighted fields.</strong>';
       }
       return;
     }
+    var built = updateLinks();
     if (success) {
       success.className = 'form-success show';
       success.style.background = '';
       success.style.borderColor = '';
       success.style.color = '';
-      success.innerHTML = '<strong>Thank you, ' + escHtml(name) + '.</strong><br>We received your request' + (stone ? ' for <strong>' + escHtml(stone) + '</strong>' : '') + '. We will contact you shortly at <strong>' + escHtml(phone) + '</strong>.';
+      success.innerHTML = '<strong>Your email app should open now.</strong><br>Press send to reach us — or use the buttons below if nothing opened.';
     }
-    form.reset();
-    var preselect2 = new URLSearchParams(location.search).get('stone');
-    if (preselect2 && select) select.value = preselect2;
-    if (success) success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.location.href = built.mailto;
   });
+
+  updateLinks();
 }
 
 /* ---------- Boot ---------- */
